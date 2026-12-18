@@ -160,8 +160,6 @@ function izrisiSeznam() {
   $("sporocilo").textContent = P.karte.length ? "Izbranim filtrom ne ustreza nobena karta."
     : "Seznam je trenutno prazen.\nKarta se doda, ko se pojavi povratna karta pod mejo.";
   $("stevec").textContent = `${kart(vidne.length)} · ${od}–${do_} dni`;
-  $("st-kart").textContent = vidne.length;
-  $("st-pod").textContent = vidne.filter(k => k.podMejo).length;
   izrisiKarto();
 }
 
@@ -359,10 +357,18 @@ $("nazaj").addEventListener("click", () => history.back());
 addEventListener("popstate", zapriKarto);
 addEventListener("keydown", e => { if (e.key === "Escape" && $("podrobno").classList.contains("odprto")) history.back(); });
 
-$("tema").checked = document.documentElement.dataset.tema === "temna";
-$("tema").addEventListener("change", e => {
-  document.documentElement.dataset.tema = e.target.checked ? "temna" : "svetla";
-  try { localStorage.setItem("tema", document.documentElement.dataset.tema); } catch {}
+function nastaviTemo(tema) {
+  const gumb = $("teme").querySelector(`input[value="${CSS.escape(tema)}"]`);
+  if (!gumb) return nastaviTemo("temna");      // neznan zapis v brskalniku
+  gumb.checked = true;
+  document.documentElement.dataset.tema = tema;
+  $("tema-ime").textContent = gumb.ariaLabel || gumb.getAttribute("aria-label");
+}
+nastaviTemo(document.documentElement.dataset.tema);
+$("teme").addEventListener("change", e => {
+  nastaviTemo(e.target.value);
+  try { localStorage.setItem("tema", e.target.value); } catch {}
+  if (P) izrisiKarto();                        // teme imajo različne mere, zato se graf izriše znova
 });
 
 let bilo = ozko.matches;

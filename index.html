@@ -46,15 +46,21 @@
     </details>
 
     <section class="stanje">
-      <h2>Na seznamu</h2>
-      <p class="velika" id="st-kart">–</p>
-      <p class="par"><span>pod mejo</span><b id="st-pod">–</b></p>
       <h2>Posodobitev cen</h2>
       <p class="sek" id="zadnje"></p>
       <progress id="napredek" max="1" value="0" aria-hidden="true"></progress>
       <p class="sek" id="naslednje"></p>
     </section>
-    <label class="stikalo"><input type="checkbox" role="switch" id="tema"><i></i>Temni način</label>
+    <section class="teme">
+      <h2>Tema</h2><span class="sek" id="tema-ime"></span>
+      <div id="teme" role="radiogroup" aria-label="Tema">
+        <label title="Svetla"><input type="radio" name="tema" value="svetla" aria-label="Svetla"><i class="vz-svetla"></i></label>
+        <label title="Temna"><input type="radio" name="tema" value="temna" aria-label="Temna"><i class="vz-temna"></i></label>
+        <label title="Polnočno modra"><input type="radio" name="tema" value="modra" aria-label="Polnočno modra"><i class="vz-modra"></i></label>
+        <label title="Letališka tabla"><input type="radio" name="tema" value="tabla" aria-label="Letališka tabla"><i class="vz-tabla"></i></label>
+        <label title="Čista črna"><input type="radio" name="tema" value="crna" aria-label="Čista črna"><i class="vz-crna"></i></label>
+      </div>
+    </section>
   </aside>
 
   <main class="kartica seznam">
