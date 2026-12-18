@@ -9,9 +9,8 @@
 <link rel="icon" href="ikona.png">
 <link rel="stylesheet" href="slog.css">
 <script>
-  // tema pred prvim izrisom, da stran ne utripne
-  try { document.documentElement.dataset.tema = localStorage.getItem("tema")
-        || (matchMedia("(prefers-color-scheme: light)").matches ? "svetla" : "temna"); } catch (e) {}
+  // tema pred prvim izrisom, da stran ne utripne; privzeto temna, ne glede na nastavitev sistema
+  try { document.documentElement.dataset.tema = localStorage.getItem("tema") || "temna"; } catch (e) {}
 </script>
 </head>
 <body>
