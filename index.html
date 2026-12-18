@@ -9,10 +9,10 @@
 <link rel="icon" href="ikona.svg" type="image/svg+xml">
 <link rel="alternate icon" href="ikona.png" type="image/png">
 <link rel="apple-touch-icon" href="ikona-telefon.png">
-<link rel="stylesheet" href="slog.css?v=4fa72727">
+<link rel="stylesheet" href="slog.css?v=a33926e4">
 <script>
   // tema pred prvim izrisom, da stran ne utripne; privzeto temna, ne glede na nastavitev sistema
-  try { document.documentElement.dataset.tema = localStorage.getItem("tema") || "temna"; } catch (e) {}
+  try { document.documentElement.dataset.tema = localStorage.getItem("tema") === "svetla" ? "svetla" : "temna"; } catch (e) {}
 </script>
 </head>
 <body>
@@ -51,16 +51,7 @@
       <progress id="napredek" max="1" value="0" aria-hidden="true"></progress>
       <p class="sek" id="naslednje"></p>
     </section>
-    <section class="teme">
-      <h2>Tema</h2>
-      <div id="teme" role="radiogroup" aria-label="Tema">
-        <label title="Svetla"><input type="radio" name="tema" value="svetla" aria-label="Svetla"><i class="vz-svetla"></i></label>
-        <label title="Temna"><input type="radio" name="tema" value="temna" aria-label="Temna"><i class="vz-temna"></i></label>
-        <label title="Polnočno modra"><input type="radio" name="tema" value="modra" aria-label="Polnočno modra"><i class="vz-modra"></i></label>
-        <label title="Letališka tabla"><input type="radio" name="tema" value="tabla" aria-label="Letališka tabla"><i class="vz-tabla"></i></label>
-        <label title="Čista črna"><input type="radio" name="tema" value="crna" aria-label="Čista črna"><i class="vz-crna"></i></label>
-      </div>
-    </section>
+    <label class="stikalo"><input type="checkbox" role="switch" id="tema"><i></i>Temni način</label>
   </aside>
 
   <main class="kartica seznam">
@@ -100,7 +91,7 @@
 
 </div>
 <noscript>Stran za prikaz kart potrebuje JavaScript.</noscript>
-<script src="app.js?v=756ea13b"></script>
+<script src="app.js?v=0f5c3ac2"></script>
 <script data-goatcounter="https://jostp.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
