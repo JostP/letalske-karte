@@ -49,7 +49,7 @@
       <h2>Na seznamu</h2>
       <p class="velika" id="st-kart">–</p>
       <p class="par"><span>pod mejo</span><b id="st-pod">–</b></p>
-      <h2>Preverjanje cen</h2>
+      <h2>Posodobitev cen</h2>
       <p class="sek" id="zadnje"></p>
       <progress id="napredek" max="1" value="0" aria-hidden="true"></progress>
       <p class="sek" id="naslednje"></p>
@@ -65,7 +65,8 @@
       </table>
       <p id="sporocilo" class="sporocilo">Nalagam cene …</p>
     </div>
-    <div class="navodila">
+    <details class="navodila" open>
+      <summary>Navodila in legenda</summary>
       <ul>
         <li>Cene se posodobijo 3x na dan.</li>
         <li>Karta je uvrščena na seznam, ko skupna cena leta tja in nazaj pade pod mejo, ki za to destinacijo velja kot nizka (bližnja letališča imajo višjo dopustno ceno).</li>
@@ -78,7 +79,7 @@
       <span class="dobro">▼</span><span class="slabo">▲</span> zadnja sprememba cene: pocenitev / podražitev &nbsp; Najnižja = najnižja cena karte doslej<br>
       TRS↔PMO/CTA = tja v PMO, nazaj iz CTA</p>
       <p class="zasebnost">Obiski se štejejo anonimno in brez piškotkov (GoatCounter).</p>
-    </div>
+    </details>
   </main>
 
   <section class="kartica podrobno" id="podrobno" aria-label="Izbrana karta">

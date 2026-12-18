@@ -95,14 +95,18 @@ thead th:first-child button { padding-left: 16px; }
 td { padding: 5px 8px; white-space: nowrap; }
 td:first-child { padding-left: 32px; }
 tr.karta { cursor: pointer; }
-.dni-ozko { display: none; }
+.dni-ozko, .le-ozko { display: none; }
 tr.karta:hover td { background: var(--hover); }
 tr.karta[aria-selected=true] td { background: var(--poudarek); }
 tr.karta[aria-selected=true] td, tr.karta[aria-selected=true] td * { color: var(--na-poudarku); }
 tr.karta:focus-visible { outline-offset: -2px; }
 .sporocilo { padding: 40px 20px; text-align: center; color: var(--besedilo2); white-space: pre-line; }
 .navodila { color: var(--besedilo2); font-size: 13px; }
-.navodila ul { list-style: none; margin-bottom: 8px; }
+.navodila > summary { pointer-events: auto; cursor: pointer; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.navodila > summary:hover { color: var(--besedilo); }
+.navodila > summary::after { content: "prikaži ▾"; font-size: 12px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--besedilo2); }
+.navodila[open] > summary::after { content: "skrij ▴"; transform: none; }
+.navodila ul { list-style: none; margin: 8px 0; }
 .navodila li { padding-left: 12px; text-indent: -12px; }
 .navodila li::before { content: "• "; }
 .zasebnost { margin-top: 8px; font-size: 12px; }
@@ -151,7 +155,7 @@ noscript { display: block; padding: 20px; text-align: center; }
   .izbira { padding: 7px 0; } .trajanje label { padding: 7px 0; }
   .stanje { margin: 0; }
   .stanje h2, .velika, .par, progress { display: none; }
-  .stanje p.sek { display: inline; } #naslednje::before { content: " · "; }
+  .stanje p.sek, .le-ozko { display: inline; } #naslednje::before { content: " · "; }
   .kartica { border-radius: 0; background: none; padding: 0 16px; }
   .seznam { width: auto; }
   .okvir-tabele { overflow: visible; min-height: 0; flex: none; }
