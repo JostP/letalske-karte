@@ -382,11 +382,11 @@ function izrisiCas() {
   if (!P) return;
   const zdaj = zdajSlo(), polnoc = Math.floor(zdaj / DAN) * DAN, zadnje = P.t[P.t.length - 1];
   const dan = zadnje >= polnoc ? "danes" : `${danTedna(zadnje)} ${dm(zadnje)}`;
-  $("zadnje").innerHTML = `Zadnja<span class="le-ozko"> posodobitev cen</span>: ${dan} ob ${hm(zadnje)}`;
+  $("zadnje").innerHTML = `<span class="le-ozko">Posodobitev cen · </span>Zadnje: ${dan} ob ${hm(zadnje)}`;
   const termini = [-1, 0, 1].flatMap(d => P.ure.map(u => polnoc + d * DAN + u * URA));
   const prej = Math.max(...termini.filter(t => t <= zdaj)), nasl = Math.min(...termini.filter(t => t > zdaj));
   $("napredek").value = (zdaj - prej) / (nasl - prej);
-  $("naslednje").textContent = `Naslednja: ${nasl < polnoc + DAN ? "danes" : "jutri"} ob ${hm(nasl)}`;
+  $("naslednje").textContent = `Naslednje: ${nasl < polnoc + DAN ? "danes" : "jutri"} ob ${hm(nasl)}`;
 }
 
 let nalozeno = 0;

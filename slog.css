@@ -102,10 +102,12 @@ tr.karta[aria-selected=true] td, tr.karta[aria-selected=true] td * { color: var(
 tr.karta:focus-visible { outline-offset: -2px; }
 .sporocilo { padding: 40px 20px; text-align: center; color: var(--besedilo2); white-space: pre-line; }
 .navodila { color: var(--besedilo2); font-size: 13px; }
-.navodila > summary { pointer-events: auto; cursor: pointer; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.navodila > summary { pointer-events: auto; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .navodila > summary:hover { color: var(--besedilo); }
-.navodila > summary::after { content: "prikaži ▾"; font-size: 12px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--besedilo2); }
-.navodila[open] > summary::after { content: "skrij ▴"; transform: none; }
+.navodila > summary::after { content: "Prikaži navodila ▾"; padding: 8px 16px; border: 1px solid var(--rob); border-radius: 6px; background: var(--okvir2);
+  font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none; white-space: nowrap; color: var(--besedilo); }
+.navodila > summary:hover::after { background: var(--poudarek); border-color: var(--poudarek); color: var(--na-poudarku); }
+.navodila[open] > summary::after { content: "Skrij navodila ▴"; transform: none; }
 .navodila ul { list-style: none; margin: 8px 0; }
 .navodila li { padding-left: 12px; text-indent: -12px; }
 .navodila li::before { content: "• "; }
