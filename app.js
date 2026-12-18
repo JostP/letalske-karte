@@ -362,7 +362,6 @@ function nastaviTemo(tema) {
   if (!gumb) return nastaviTemo("temna");      // neznan zapis v brskalniku
   gumb.checked = true;
   document.documentElement.dataset.tema = tema;
-  $("tema-ime").textContent = gumb.ariaLabel || gumb.getAttribute("aria-label");
 }
 nastaviTemo(document.documentElement.dataset.tema);
 $("teme").addEventListener("change", e => {
