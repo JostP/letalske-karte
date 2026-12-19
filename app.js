@@ -154,12 +154,11 @@ function izrisiFiltre() {
   for (const d of prisotne.keys())
     if (!P.vrstniRed.some(x => x.ime === d)) P.vrstniRed.push({ime: d, letalisca: [...prisotne.get(d)], meja: null});
   kvadratki("f-dest", izkljucene.dest, P.vrstniRed.map(d => ({
-    k: d.ime, napis: `${d.ime} (${d.letalisca.filter(a => prisotne.get(d.ime).has(a)).join(", ")})`,
+    k: d.ime, napis: d.ime.endsWith(")") ? d.ime : `${d.ime} (${d.letalisca.filter(a => prisotne.get(d.ime).has(a)).join(", ")})`,
     desno: d.meja === null ? "" : `${d.meja} €`,
     namig: d.meja === null ? "" : `Karta pride na seznam, ko povratna cena (tja + nazaj) pade pod ${d.meja} €.`})));
   kvadratki("f-izh", izkljucene.izh, P.izhodisca.filter(a => izh.has(a.koda)).map(a => ({
-    k: a.koda, napis: a.ime === a.koda ? a.koda : `${a.ime} (${a.koda})`, desno: a.dodatek ? `+${a.dodatek} €` : "",
-    namig: a.dodatek ? `S tega letališča je meja za ${a.dodatek} € višja kot pri destinaciji.` : ""})));
+    k: a.koda, napis: a.ime === a.koda ? a.koda : `${a.ime} (${a.koda})`, desno: "", namig: ""})));
 }
 
 function termin(k) {
