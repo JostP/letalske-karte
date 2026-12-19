@@ -97,7 +97,7 @@ const STOLPCI = [
   {ime: "Termin", r: "k-termin", po: k => k.danTja + k.danNazaj, namig: "Datum leta tja in nazaj"},
   {ime: "Dni", r: "k-dni d", po: k => k.dni, namig: "Trajanje počitnic"},
   {ime: "Trenutna cena", r: "k-cena d", po: k => k.zdaj ?? Infinity, namig: "Trenutna cena povratne karte (tja + nazaj)"},
-  {ime: "Trend", r: "k-spr s", po: k => k.trend, namig: "Trend cene v zadnjih 3 dneh: ▼ pada, ▲ raste. Brez puščice: cena miruje ali niha."},
+  {ime: "Trend", r: "k-spr s", po: k => k.trend, namig: "Trend cene v zadnjih 3 dneh"},
   {ime: "Najnižja", r: "k-naj d", po: k => k.najnizja ?? Infinity, namig: "Najnižja cena te kombinacije povratne karte od začetka beleženja"}];
 
 let P = null;                       // podatki
@@ -186,8 +186,8 @@ function izrisiSeznam() {
 
 function vrstica(k) {
   const barva = k.niOd !== null ? "opozorilo" : k.podMejo ? "dobro" : "";
-  const puscica = k.trend > 0 ? '<span class="slabo" title="cena v zadnjih dneh raste">▲</span>'
-    : k.trend < 0 ? '<span class="dobro" title="cena v zadnjih dneh pada">▼</span>' : "";
+  const puscica = k.trend > 0 ? '<span class="slabo" title="Trend cene v zadnjih 3 dneh" role="img" aria-label="raste">▲</span>'
+    : k.trend < 0 ? '<span class="dobro" title="Trend cene v zadnjih 3 dneh" role="img" aria-label="pada">▼</span>' : "";
   const cena = k.zdaj === null ? "—" : eur(k.zdaj), da = k.id === izbrana;
   return `<tr class="karta" data-id="${varno(k.id)}" tabindex="${da ? 0 : -1}" aria-selected="${da}"><td class="k-linija">${
     varno(k.linija)}</td><td class="k-termin">${termin(k)}<span class="dni-ozko"> · ${k.dni} dni</span></td><td class="k-dni d sek">${k.dni} dni</td><td class="k-cena d"><span class="${
