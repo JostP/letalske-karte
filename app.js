@@ -288,7 +288,7 @@ function izrisiGraf(k) {
     const v = tocke.filter(q => q.i <= i).pop(), xi = X(P.t[i]);
     lebdi.innerHTML = `<line x1="${f(xi)}" x2="${f(xi)}" y1="${Z}" y2="${S}" stroke="var(--besedilo2)" stroke-width=".8"/>`
       + ["nazaj", "tja", "skupaj"].map(n => `<circle cx="${f(xi)}" cy="${f(Y(v[n]))}" r="4.5" fill="var(--${n})" stroke="var(--povrsina)" stroke-width="1.5"/>`).join("");
-    oblacek.innerHTML = `${danTedna(P.t[i])} ${dm(P.t[i])} ${hm(P.t[i])}<br>skupaj: ${eur(v.skupaj)}<br>tja: ${eur(v.tja)}<br>nazaj: ${eur(v.nazaj)}`;
+    oblacek.innerHTML = `<b>${danTedna(P.t[i])} ${dm(P.t[i])}</b><strong>${eur(v.skupaj)}</strong>tja ${eur(v.tja)} · nazaj ${eur(v.nazaj)}`;
     oblacek.hidden = false;
     const sirina = oblacek.offsetWidth;
     oblacek.style.left = `${xi + 14 + sirina > W ? Math.max(0, xi - 14 - sirina) : xi + 14}px`;
@@ -355,6 +355,18 @@ $("pod-mejo").addEventListener("change", () => izrisiSeznam());
 $("filtri").addEventListener("toggle", () => { if (!ozko.matches) $("filtri").open = true; });   // zlagajo se le na ozkem zaslonu
 $("nazaj").addEventListener("click", () => history.back());
 addEventListener("popstate", zapriKarto);
+
+// vodič »Prvič tukaj?«: zapre ga gumb, Esc, klik zraven okna ali (na telefonu) gumb »nazaj«
+const vodic = $("vodic");
+$("prvic").addEventListener("click", () => {
+  vodic.showModal();
+  vodic.querySelector(".vodic-vsebina").scrollTop = 0;
+  if (ozko.matches) history.pushState({vodic: true}, "");
+});
+$("vodic-zapri").addEventListener("click", () => vodic.close());
+vodic.addEventListener("click", e => { if (e.target === vodic) vodic.close(); });
+vodic.addEventListener("close", () => { if (history.state?.vodic) history.back(); });
+addEventListener("popstate", () => { if (vodic.open) vodic.close(); });
 addEventListener("keydown", e => { if (e.key === "Escape" && $("podrobno").classList.contains("odprto")) history.back(); });
 
 $("tema").checked = document.documentElement.dataset.tema === "temna";

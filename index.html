@@ -9,7 +9,7 @@
 <link rel="icon" href="ikona.svg" type="image/svg+xml">
 <link rel="alternate icon" href="ikona.png" type="image/png">
 <link rel="apple-touch-icon" href="ikona-telefon.png">
-<link rel="stylesheet" href="slog.css?v=a33926e4">
+<link rel="stylesheet" href="slog.css?v=dfb3fa88">
 <script>
   // tema pred prvim izrisom, da stran ne utripne; privzeto temna, ne glede na nastavitev sistema
   try { document.documentElement.dataset.tema = localStorage.getItem("tema") === "svetla" ? "svetla" : "temna"; } catch (e) {}
@@ -26,6 +26,7 @@
         <p class="sek">Ryanair direktni leti</p>
       </div>
     </header>
+    <button type="button" class="gumb" id="prvic" aria-haspopup="dialog">Prvič tukaj?</button>
 
     <details id="filtri" open>
       <summary>Filtri</summary>
@@ -90,8 +91,43 @@
   </section>
 
 </div>
+
+<dialog id="vodic" aria-labelledby="vodic-naslov">
+  <div class="vodic-glava"><h2 id="vodic-naslov">Prvič tukaj?</h2><button type="button" class="gumb" id="vodic-zapri">Zapri ✕</button></div>
+  <div class="vodic-vsebina" tabindex="0">
+    <h3>Kaj je ta stran?</h3>
+    <p>Tukaj najdeš poceni povratne karte za direktne Ryanairove lete iz Trevisa, Trsta, Benetk, Zagreba in z Dunaja. Cene se preverijo trikrat na dan (ob 8h, 14h in 20h) za približno štiri mesece naprej.</p>
+
+    <h3>Kako najdeš primerno karto zase</h3>
+    <ol>
+      <li><b>Izberi, kam in od kod.</b> V filtrih odkljukaj destinacije in letališča, ki te ne zanimajo. Na telefonu filtre odpreš z dotikom na »Filtri«.</li>
+      <li><b>Nastavi trajanje.</b> Z drsnikoma izbereš, koliko dni naj trajajo počitnice.</li>
+      <li><b>Preglej seznam.</b> Karte so zbrane po destinacijah. Z dotikom ali klikom na ime destinacije odpreš ali zapreš njene karte. S klikom na »Termin« ali »Trenutna cena« jih razvrstiš.</li>
+      <li><b>Klikni karto.</b> Pokaže se, kako se je njena cena gibala do zdaj.</li>
+    </ol>
+
+    <h3>Kako prebereš vrstico</h3>
+    <p class="primer"><span>TSF↔TFS</span> <span>pon 11.01. – tor 19.01.</span> <span>8 dni</span> <span>103.00 € <span class="dobro">▼</span></span> <span>62.98 €</span></p>
+    <p>Iz Trevisa (TSF) na Tenerife (TFS) in nazaj, od 11. do 19. januarja. Karta zdaj stane 103 € za obe smeri skupaj, najnižja cena doslej pa je bila 62,98 €.</p>
+    <ul>
+      <li><b class="dobro">Zelena cena:</b> karta je v tem trenutku pod ceno, ki za to destinacijo velja kot ugodna (npr. pod 90 €).</li>
+      <li><b class="opozorilo">Oranžna cena:</b> let tja ali nazaj ni več na voljo.</li>
+      <li><b>TRS↔PMO/CTA:</b> odletiš iz Trsta v Palermo, vrneš pa se iz Catanie.</li>
+    </ul>
+
+    <h3>Kaj pomeni »meja«?</h3>
+    <p>Za vsako destinacijo je določena cena, ki velja za ugodno, na primer 90 € za Tenerife. Za Trst in Zagreb je meja 10 € višja, ker sta bližje. Karta pride na seznam, ko prvič pade pod mejo, in tam ostane, tudi če se podraži.</p>
+
+    <h3>Preden kupiš</h3>
+    <ul>
+      <li>Cena je za eno odraslo osebo, samo z ročno prtljago in brez izbire sedeža.</li>
+      <li>Cene se hitro spreminjajo, zato velja tista, ki jo vidiš pri Ryanairu.</li>
+      <li>Na seznamu ni vseh terminov, ki obstajajo. Če nekega termina na seznamu ni, to ne pomeni, da let ne obstaja. Pomeni le, da doslej ni bil dovolj poceni, da bi se uvrstil na seznam. Sem spadajo recimo leti okoli novega leta, med šolskimi počitnicami in v visoki sezoni.</li>
+    </ul>
+  </div>
+</dialog>
 <noscript>Stran za prikaz kart potrebuje JavaScript.</noscript>
-<script src="app.js?v=0f5c3ac2"></script>
+<script src="app.js?v=fb269df2"></script>
 <script data-goatcounter="https://jostp.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

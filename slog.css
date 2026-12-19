@@ -39,6 +39,23 @@ header { display: flex; align-items: center; gap: 10px; }
 header img { flex: none; }
 header h1 { font-size: 16px; }
 
+.gumb { padding: 8px 16px; border: 1px solid var(--rob); border-radius: 6px; background: var(--okvir2); font-weight: 600; white-space: nowrap; cursor: pointer; }
+.gumb:hover { background: var(--poudarek); border-color: var(--poudarek); color: var(--na-poudarku); }
+
+/* ---------- vodič »Prvič tukaj?« ---------- */
+dialog { width: min(700px, calc(100vw - 24px)); max-width: none; max-height: min(860px, calc(100vh - 32px)); max-height: min(860px, calc(100dvh - 32px)); padding: 0;
+         border: 1px solid var(--rob); border-radius: 12px; background: var(--okvir); color: var(--besedilo); overflow: hidden; }
+dialog[open] { display: flex; flex-direction: column; }
+dialog::backdrop { background: rgba(0, 0, 0, .6); }
+.vodic-glava { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px 14px 22px; border-bottom: 1px solid var(--os); }
+.vodic-glava h2 { font-size: 19px; }
+.vodic-vsebina { padding: 4px 22px 22px; overflow-y: auto; overscroll-behavior: contain; font-size: 15px; line-height: 1.55; }
+.vodic-vsebina:focus-visible { outline-offset: -2px; }
+.vodic-vsebina h3 { margin: 20px 0 6px; font-size: 16px; }
+.vodic-vsebina ol, .vodic-vsebina ul { margin: 0; padding-left: 22px; }
+.vodic-vsebina li { margin: 5px 0; }
+.primer { display: flex; flex-wrap: wrap; gap: 2px 18px; margin: 8px 0 10px; padding: 10px 14px; border-radius: 8px; background: var(--povrsina); font-weight: 600; font-variant-numeric: tabular-nums; }
+
 /* ---------- filtri ---------- */
 summary, .stanje h2 { font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--besedilo2); }
 details > summary { list-style: none; pointer-events: none; }
@@ -127,7 +144,9 @@ tr.karta:focus-visible { outline-offset: -2px; }
 .platno { flex: 1; min-height: 0; position: relative; touch-action: pan-y; }
 .platno svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .platno text { fill: var(--besedilo2); font-size: 11.5px; stroke: var(--povrsina); stroke-width: 3px; paint-order: stroke; }
-.oblacek { position: absolute; pointer-events: none; padding: 7px 10px; background: var(--okvir2); border: 1px solid var(--rob); border-radius: 6px; font-size: 12px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.oblacek { position: absolute; pointer-events: none; padding: 7px 10px; background: var(--okvir2); border: 1px solid var(--rob); border-radius: 6px; font-size: 12px; color: var(--besedilo2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.oblacek b, .oblacek strong { display: block; color: var(--besedilo); font-weight: 700; }
+.oblacek b { font-size: 14px; } .oblacek strong { font-size: 21px; line-height: 1.3; }
 noscript { display: block; padding: 20px; text-align: center; }
 
 @media (max-width: 1599px) {
