@@ -9,7 +9,7 @@
 <link rel="icon" href="ikona.svg" type="image/svg+xml">
 <link rel="alternate icon" href="ikona.png" type="image/png">
 <link rel="apple-touch-icon" href="ikona-telefon.png">
-<link rel="stylesheet" href="slog.css?v=dfb3fa88">
+<link rel="stylesheet" href="slog.css?v=995050de">
 <script>
   // tema pred prvim izrisom, da stran ne utripne; privzeto temna, ne glede na nastavitev sistema
   try { document.documentElement.dataset.tema = localStorage.getItem("tema") === "svetla" ? "svetla" : "temna"; } catch (e) {}
@@ -63,20 +63,12 @@
       </table>
       <p id="sporocilo" class="sporocilo">Nalagam cene …</p>
     </div>
-    <details class="navodila" open>
-      <summary>Navodila in legenda</summary>
-      <ul>
-        <li>Cene se posodobijo 3x na dan.</li>
-        <li>Karta je uvrščena na seznam, ko skupna cena leta tja in nazaj pade pod mejo, ki za to destinacijo velja kot nizka (bližnja letališča imajo višjo dopustno ceno).</li>
-        <li>Na seznamu ostane, tudi če se kasneje podraži.</li>
-        <li>Klik na karto pokaže graf njene cene.</li>
-        <li>Seznam razvrstiš s klikom na ime stolpca v glavi.</li>
-        <li>Cena je za eno odraslo osebo, samo z ročno prtljago in brez izbire sedeža. Končno ceno preveri pri Ryanairu.</li>
-      </ul>
+    <details class="pojasnila" open>
+      <summary>Legenda</summary>
       <p><span class="dobro">●</span> cena pod mejo &nbsp; <span class="opozorilo">●</span> let tja ali nazaj ni več na voljo (razprodan ali odpovedan)<br>
-      <span class="dobro">▼</span><span class="slabo">▲</span> zadnja sprememba cene: pocenitev / podražitev &nbsp; Najnižja = najnižja cena karte doslej<br>
+      <span class="dobro">▼</span><span class="slabo">▲</span> zadnja sprememba cene: pocenitev / podražitev<br>
+      Najnižja = najnižja cena te kombinacije povratne karte od začetka beleženja<br>
       TRS↔PMO/CTA = tja v PMO, nazaj iz CTA</p>
-      <p class="zasebnost">Obiski se štejejo anonimno in brez piškotkov (GoatCounter).</p>
     </details>
   </main>
 
@@ -127,7 +119,7 @@
   </div>
 </dialog>
 <noscript>Stran za prikaz kart potrebuje JavaScript.</noscript>
-<script src="app.js?v=fb269df2"></script>
+<script src="app.js?v=bdf2386a"></script>
 <script data-goatcounter="https://jostp.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

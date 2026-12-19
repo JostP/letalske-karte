@@ -77,7 +77,7 @@ const STOLPCI = [
   {ime: "Dni", r: "k-dni d", po: k => k.dni, namig: "Trajanje počitnic"},
   {ime: "Trenutna cena", r: "k-cena d", po: k => k.zdaj ?? Infinity, namig: "Trenutna cena povratne karte (tja + nazaj)"},
   {ime: "▼▲", r: "k-spr s", po: k => k.sprememba, namig: "Zadnja sprememba cene: pocenitev / podražitev"},
-  {ime: "Najnižja", r: "k-naj d", po: k => k.najnizja ?? Infinity, namig: "Najnižja cena te karte doslej"}];
+  {ime: "Najnižja", r: "k-naj d", po: k => k.najnizja ?? Infinity, namig: "Najnižja cena te kombinacije povratne karte od začetka beleženja"}];
 
 let P = null;                       // podatki
 let izbrana = null;                 // id izbrane karte
