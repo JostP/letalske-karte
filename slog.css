@@ -117,10 +117,10 @@ tr.karta:focus-visible { outline-offset: -2px; }
 .pojasnila { color: var(--besedilo2); font-size: 13px; }
 .pojasnila > summary { pointer-events: auto; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .pojasnila > summary:hover { color: var(--besedilo); }
-.pojasnila > summary::after { content: "Prikaži legendo ▾"; padding: 8px 16px; border: 1px solid var(--rob); border-radius: 6px; background: var(--okvir2);
+.pojasnila > summary::after { content: "Prikaži legendo ▴"; padding: 8px 16px; border: 1px solid var(--rob); border-radius: 6px; background: var(--okvir2);
   font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none; white-space: nowrap; color: var(--besedilo); }
 .pojasnila > summary:hover::after { background: var(--poudarek); border-color: var(--poudarek); color: var(--na-poudarku); }
-.pojasnila[open] > summary::after { content: "Skrij legendo ▴"; transform: none; }
+.pojasnila[open] > summary::after { content: "Skrij legendo ▾"; transform: none; }
 .pojasnila p { margin-top: 8px; }
 
 /* ---------- izbrana karta ---------- */
