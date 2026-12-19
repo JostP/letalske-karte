@@ -41,6 +41,26 @@ function nedosegljivOd(zapisi) {
   return z && z[1] === null ? z[0] : null;
 }
 
+/** Trend zadnjih dni: skozi cene ob vseh preverjanjih v tem času se položi premica (linearna regresija),
+    trend je njen dvig ali padec v €. Vrne 0, če je manjši od praga ali če se ne ujema z dejansko razliko
+    med prvo in zadnjo ceno. Enak izračun je v analiza_cen.py (Podatki._trend). */
+const TREND = {dni: 3, prag: 3, delez: 0.05};
+function trend(p, tocke) {
+  const n = p.t.length, x = [], y = [];
+  let j = 0;
+  for (let i = 0; i < n; i++) {
+    while (j < tocke.length && tocke[j].i <= i) j++;
+    if (!j || p.t[i] < p.t[n - 1] - TREND.dni * DAN - URA) continue;
+    x.push((p.t[i] - p.t[n - 1]) / DAN);
+    y.push(tocke[j - 1].skupaj);
+  }
+  if (x.length < 4) return 0;
+  const povp = a => a.reduce((s, v) => s + v, 0) / a.length, xm = povp(x), ym = povp(y);
+  const naklon = x.reduce((s, v, i) => s + (v - xm) * (y[i] - ym), 0) / x.reduce((s, v) => s + (v - xm) ** 2, 0);
+  const dvig = cent(naklon * (x[x.length - 1] - x[0])), razlika = y[y.length - 1] - y[0];
+  return Math.abs(dvig) >= Math.max(TREND.prag, TREND.delez * ym) && dvig * razlika > 0 ? dvig : 0;
+}
+
 function pripravi(p) {
   p.t = p.casi.map(cas);
   const danes = new Date(zdajSlo()).toISOString().slice(0, 10);
@@ -63,6 +83,7 @@ function pripravi(p) {
     k.niNazaj = nedosegljivOd(p.leti[k.kNazaj]);
     const ni = [k.niTja, k.niNazaj].filter(x => x !== null);
     k.niOd = ni.length ? Math.min(...ni) : null;
+    k.trend = k.niOd === null ? trend(p, t) : 0;
     k.podMejo = k.niOd === null && k.zdaj !== null && k.zdaj <= k.meja;
     return k;
   });
@@ -76,7 +97,7 @@ const STOLPCI = [
   {ime: "Termin", r: "k-termin", po: k => k.danTja + k.danNazaj, namig: "Datum leta tja in nazaj"},
   {ime: "Dni", r: "k-dni d", po: k => k.dni, namig: "Trajanje počitnic"},
   {ime: "Trenutna cena", r: "k-cena d", po: k => k.zdaj ?? Infinity, namig: "Trenutna cena povratne karte (tja + nazaj)"},
-  {ime: "▼▲", r: "k-spr s", po: k => k.sprememba, namig: "Zadnja sprememba cene: pocenitev / podražitev"},
+  {ime: "Trend", r: "k-spr s", po: k => k.trend, namig: "Trend cene v zadnjih 3 dneh: ▼ pada, ▲ raste. Brez puščice: cena miruje ali niha."},
   {ime: "Najnižja", r: "k-naj d", po: k => k.najnizja ?? Infinity, namig: "Najnižja cena te kombinacije povratne karte od začetka beleženja"}];
 
 let P = null;                       // podatki
@@ -165,8 +186,8 @@ function izrisiSeznam() {
 
 function vrstica(k) {
   const barva = k.niOd !== null ? "opozorilo" : k.podMejo ? "dobro" : "";
-  const puscica = k.sprememba > 0 ? '<span class="slabo" title="podražitev">▲</span>'
-    : k.sprememba < 0 ? '<span class="dobro" title="pocenitev">▼</span>' : "";
+  const puscica = k.trend > 0 ? '<span class="slabo" title="cena v zadnjih dneh raste">▲</span>'
+    : k.trend < 0 ? '<span class="dobro" title="cena v zadnjih dneh pada">▼</span>' : "";
   const cena = k.zdaj === null ? "—" : eur(k.zdaj), da = k.id === izbrana;
   return `<tr class="karta" data-id="${varno(k.id)}" tabindex="${da ? 0 : -1}" aria-selected="${da}"><td class="k-linija">${
     varno(k.linija)}</td><td class="k-termin">${termin(k)}<span class="dni-ozko"> · ${k.dni} dni</span></td><td class="k-dni d sek">${k.dni} dni</td><td class="k-cena d"><span class="${
