@@ -109,11 +109,36 @@ const ozko = matchMedia("(max-width: 1339px)");
 const zaprte = new Set();           // zložene skupine (destinacije)
 let prvic = true;
 
+// Filtri se zapomnijo v obiskovalčevem brskalniku. Shranjeno je, kar je odkljukano, zato se
+// destinacija, ki bo dodana kasneje, pokaže vsem.
+function shraniFiltre() {
+  try {
+    localStorage.setItem("filtri", JSON.stringify({dest: [...izkljucene.dest], izh: [...izkljucene.izh],
+      od: +$("dni-od").value, do: +$("dni-do").value, podMejo: $("pod-mejo").checked}));
+  } catch {}
+}
+
+function obnoviFiltre() {
+  let f = null;
+  try { f = JSON.parse(localStorage.getItem("filtri")); } catch {}
+  if (!f || typeof f !== "object") f = {};
+  for (const kaj of ["dest", "izh"])
+    if (Array.isArray(f[kaj])) f[kaj].filter(v => typeof v === "string").forEach(v => izkljucene[kaj].add(v));
+  const [najmanj, najvec] = P.trajanje;
+  const dni = (x, privzeto) => Math.min(Math.max(Number.isInteger(x) ? x : privzeto, najmanj), najvec);
+  const od = dni(f.od, 6), do_ = Math.max(od, dni(f.do, 10));
+  for (const [id, v] of [["dni-od", od], ["dni-do", do_]]) {
+    [$(id).min, $(id).max] = P.trajanje;
+    $(id).value = v;
+  }
+  $("pod-mejo").checked = f.podMejo === true;
+}
+
 function kvadratki(kam, mnozica, vrstice) {
   $(kam).innerHTML = vrstice.map(v => `<label class="izbira" title="${varno(v.namig)}">
     <input type="checkbox" value="${varno(v.k)}"${mnozica.has(v.k) ? "" : " checked"}>
     <span>${varno(v.napis)}</span><em>${varno(v.desno)}</em></label>`).join("");
-  $(kam).onchange = e => { mnozica[e.target.checked ? "delete" : "add"](e.target.value); izrisiSeznam(); };
+  $(kam).onchange = e => { mnozica[e.target.checked ? "delete" : "add"](e.target.value); shraniFiltre(); izrisiSeznam(); };
 }
 
 function izrisiFiltre() {
@@ -370,9 +395,10 @@ $("tabela").addEventListener("keydown", e => {
 for (const [ta, drugi, prekrizano] of [["dni-od", "dni-do", (a, b) => a > b], ["dni-do", "dni-od", (a, b) => a < b]])
   $(ta).addEventListener("input", () => {      // drsnika se ne prekrižata – drugi se premakne zraven
     if (prekrizano(+$(ta).value, +$(drugi).value)) $(drugi).value = $(ta).value;
+    shraniFiltre();
     izrisiSeznam();
   });
-$("pod-mejo").addEventListener("change", () => izrisiSeznam());
+$("pod-mejo").addEventListener("change", () => { shraniFiltre(); izrisiSeznam(); });
 $("filtri").addEventListener("toggle", () => { if (!ozko.matches) $("filtri").open = true; });   // zlagajo se le na ozkem zaslonu
 $("nazaj").addEventListener("click", () => history.back());
 addEventListener("popstate", zapriKarto);
@@ -431,10 +457,7 @@ async function nalozi() {
     const prvo = !P;
     P = pripravi(p);
     if (prvo) {
-      for (const [id, v] of [["dni-od", 6], ["dni-do", 10]]) {
-        [$(id).min, $(id).max] = p.trajanje;
-        $(id).value = v;
-      }
+      obnoviFiltre();
       if (ozko.matches) $("filtri").open = false;
     }
     izrisiFiltre();
