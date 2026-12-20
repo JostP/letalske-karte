@@ -404,15 +404,25 @@ addEventListener("popstate", zapriKarto);
 
 // vodič »Prvič tukaj?«: zapre ga gumb, Esc, klik zraven okna ali (na telefonu) gumb »nazaj«
 const vodic = $("vodic");
-$("prvic").addEventListener("click", () => {
+function odpriVodic() {
   vodic.showModal();
   vodic.querySelector(".vodic-vsebina").scrollTop = 0;
   if (ozko.matches) history.pushState({vodic: true}, "");
-});
+}
+$("prvic").addEventListener("click", odpriVodic);
 $("vodic-zapri").addEventListener("click", () => vodic.close());
 vodic.addEventListener("click", e => { if (e.target === vodic) vodic.close(); });
 vodic.addEventListener("close", () => { if (history.state?.vodic) history.back(); });
 addEventListener("popstate", () => { if (vodic.open) vodic.close(); });
+
+// ob prvem obisku se vodič odpre sam; kjer si brskalnik tega ne more zapomniti, se ne, sicer bi se vsakič
+let prviObisk = false;
+try {
+  prviObisk = !localStorage.getItem("vodic");
+  if (prviObisk) localStorage.setItem("vodic", "viden");
+} catch { prviObisk = false; }
+if (prviObisk) odpriVodic();
+
 addEventListener("keydown", e => { if (e.key === "Escape" && $("podrobno").classList.contains("odprto")) history.back(); });
 
 $("tema").checked = document.documentElement.dataset.tema === "temna";
